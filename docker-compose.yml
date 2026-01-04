@@ -1,0 +1,12 @@
+services:
+  zkc-prover-watcher:
+    build: .
+    container_name: zkc-prover-watcher
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - zkc_state:/data
+
+volumes:
+  zkc_state:
